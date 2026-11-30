@@ -1,0 +1,18 @@
+# Glances REST API only, for the Homepage dashboard widget.
+#
+# --disable-webui is required with the Debian package: it does not ship the
+# bundled web UI assets, and web mode crashes in Starlette's static-file mount
+# without it. Only the API is needed anyway, which is the smaller surface.
+#
+# Homepage's glances widget must be told `version: 4` for Glances 4.x.
+
+[Unit]
+Description=Glances API
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/glances -w -p 61208 --disable-webui
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

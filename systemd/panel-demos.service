@@ -1,0 +1,10 @@
+[Unit]
+Description=Demo environment control panel
+After=docker.service
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/demos/panel.py
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

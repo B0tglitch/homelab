@@ -1,0 +1,17 @@
+# Docker rebuilds its iptables chains when it starts, so rules saved by
+# iptables-persistent are not enough on their own: re-apply after docker.service.
+
+[Unit]
+Description=Restrict a Docker-published port to the reverse proxy
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+Environment=PORT=8080
+Environment=ALLOW=192.168.10.11
+ExecStart=/usr/local/bin/docker-user-allowlist.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

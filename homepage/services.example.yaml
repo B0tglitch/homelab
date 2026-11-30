@@ -1,0 +1,45 @@
+# Homepage services — illustrative addresses.
+# The glances widget needs `version: 4` for Glances 4.x, and `metric: info`
+# draws the CPU model over long service names: prefer cpu / memory / fs:/.
+
+- Infrastructure:
+    - Proxmox:
+        href: https://192.168.10.5:8006
+        icon: proxmox.png
+        widget:
+          type: proxmox
+          url: https://192.168.10.5:8006
+          username: "{{HOMEPAGE_VAR_PVE_TOKEN_ID}}"
+          password: "{{HOMEPAGE_VAR_PVE_TOKEN_SECRET}}"
+    - AdGuard Home:
+        href: http://192.168.10.10
+        icon: adguard-home.png
+        widget:
+          type: adguard
+          url: http://192.168.10.10
+          username: "{{HOMEPAGE_VAR_ADGUARD_USER}}"
+          password: "{{HOMEPAGE_VAR_ADGUARD_PASS}}"
+
+- Demos:
+    - Panel:
+        href: http://192.168.10.14:8080
+        icon: cloudflare.png
+        widget:
+          type: glances
+          url: http://192.168.10.14:61208
+          version: 4
+          metric: cpu
+    - Memory:
+        icon: mdi-memory
+        widget:
+          type: glances
+          url: http://192.168.10.14:61208
+          version: 4
+          metric: memory
+    - Disk:
+        icon: mdi-harddisk
+        widget:
+          type: glances
+          url: http://192.168.10.14:61208
+          version: 4
+          metric: fs:/

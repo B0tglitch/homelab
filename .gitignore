@@ -1,0 +1,47 @@
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.crt
+*.p12
+*credentials*
+*secret*
+*token*
+secrets/
+id_ed25519*
+id_rsa*
+*.ppk
+
+# Service configuration that may embed secrets or internal addresses
+**/data/
+**/config/*.yaml
+!**/config/*.example.yaml
+AdGuardHome.yaml
+profiles.yaml
+http.yaml
+wg*.conf
+*.ovpn
+
+# Backups and databases
+*.db
+*.sqlite*
+*.bak
+*.dump
+backups/
+
+# Logs
+*.log
+logs/
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
